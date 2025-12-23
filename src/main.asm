@@ -16,7 +16,9 @@ start
 
         ; Connect to server
         jsr     do_connect
-        bcs     conn_failed
+        bcc     conn_ok
+        jmp     conn_failed
+conn_ok
 
         ; Initialize RUBP
         jsr     rubp_init
@@ -220,16 +222,6 @@ bpm_clr
         bne     bpm_clr
         rts
 
-wait_key
-        lda     $02DF           ; Keyboard row
-        cmp     #$FF
-        beq     wait_key
-wk_release
-        lda     $02DF
-        cmp     #$FF
-        bne     wk_release
-        rts
-
 ; -----------------------------------------------------------------------------
 ; Data
 ; -----------------------------------------------------------------------------
@@ -239,7 +231,7 @@ msg_waiting     .byte   "WAITING FOR GAME...", 13, 0
 msg_conn_fail   .byte   "CONNECTION FAILED", 13, 0
 msg_game_over   .byte   "GAME OVER!", 13, 0
 
-selected_flags  .dsb    16, 0
+selected_flags  .dsb    16
 
 ; -----------------------------------------------------------------------------
 ; Includes

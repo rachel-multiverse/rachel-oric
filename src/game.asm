@@ -175,7 +175,7 @@ dd_st_lbl   .byte   "SUIT: ", 0
 
 print_suit_name
         and     #3
-        asl     a
+        asl
         tax
         lda     sn_ptrs,x
         sta     zp_ptr
@@ -266,9 +266,9 @@ dh_space
         sta     dh_col
 
         lda     dh_pos
-        lsr     a
-        lsr     a
-        lsr     a
+        lsr
+        lsr
+        lsr
         clc
         adc     #14
         tay
@@ -307,7 +307,7 @@ cks_shift
         cpx     #0
         beq     cks_test
 cks_sloop
-        lsr     a
+        lsr
         dex
         bne     cks_sloop
 

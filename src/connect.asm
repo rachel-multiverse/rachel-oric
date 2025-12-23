@@ -93,10 +93,10 @@ pi_digit
         sbc     #'0'
         sta     zp_temp2
         lda     zp_temp1
-        asl     a
-        asl     a
+        asl
+        asl
         adc     zp_temp1
-        asl     a
+        asl
         adc     zp_temp2
         sta     zp_temp1
         iny
@@ -117,7 +117,7 @@ pi_end_byte
         clc
         rts
 
-input_buffer    .fill   16, 0
+input_buffer    .dsb    16, 0
 
 show_connecting
         ldx     #12

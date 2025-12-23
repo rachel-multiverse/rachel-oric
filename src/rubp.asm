@@ -113,7 +113,7 @@ spc_clear
 
 card_count_temp .byte   0
 nominated_suit  .byte   $FF
-card_play_buf   .fill   8, 0
+card_play_buf   .dsb    8, 0
 
 send_draw
         lda     #MSG_DRAW_CARD
@@ -187,5 +187,5 @@ pgs_hand
         bne     pgs_hand
         rts
 
-tx_buffer   .fill   64, 0
-rx_buffer   .fill   64, 0
+tx_buffer   .dsb    64, 0
+rx_buffer   .dsb    64, 0

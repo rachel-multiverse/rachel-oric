@@ -2,56 +2,71 @@
 ; ORIC ATMOS DISPLAY MODULE
 ; =============================================================================
 
-; -----------------------------------------------------------------------------
-; Initialize display
-; -----------------------------------------------------------------------------
 display_init
         jsr     clear_screen
         rts
 
-; -----------------------------------------------------------------------------
-; Clear screen (use ROM)
-; -----------------------------------------------------------------------------
+display_clear
+        jsr     clear_screen
+        rts
+
+display_title
+        jsr     clear_screen
+        ldx     #10
+        ldy     #10
+        jsr     set_cursor
+        lda     #<dt_title
+        sta     zp_ptr
+        lda     #>dt_title
+        sta     zp_ptr+1
+        jsr     print_string
+        rts
+
+dt_title
+        .byte   "===== RACHEL =====", 0
+
+render_game
+        jsr     draw_game_screen
+        jsr     redraw_game
+        rts
+
+render_hand
+        jsr     draw_hand
+        rts
+
 clear_screen
         jsr     ROM_CLS
         rts
 
-; -----------------------------------------------------------------------------
-; Set cursor position
-; Input: X = column (0-39), Y = row (0-27)
-; -----------------------------------------------------------------------------
 set_cursor
-        stx     zp_temp1        ; Save column
+        stx     zp_temp1
 
-        ; Calculate address: SCREEN_BASE + row * 40 + column
         tya
         ldx     #0
-        stx     zp_temp2        ; High byte
+        stx     zp_temp2
 
-        ; Multiply by 40 (32 + 8)
-        asl     a               ; *2
+        asl
         rol     zp_temp2
-        asl     a               ; *4
+        asl
         rol     zp_temp2
-        asl     a               ; *8
+        asl
         rol     zp_temp2
         sta     zp_temp3
         ldx     zp_temp2
         stx     zp_temp4
 
-        asl     a               ; *16
+        asl
         rol     zp_temp2
-        asl     a               ; *32
+        asl
         rol     zp_temp2
 
         clc
-        adc     zp_temp3        ; 32 + 8 = 40
+        adc     zp_temp3
         sta     zp_temp3
         lda     zp_temp2
         adc     zp_temp4
         sta     zp_temp4
 
-        ; Add column
         lda     zp_temp3
         clc
         adc     zp_temp1
@@ -60,7 +75,6 @@ set_cursor
         adc     #0
         sta     zp_temp4
 
-        ; Add base address
         lda     zp_temp3
         clc
         adc     #<SCREEN_BASE
@@ -71,13 +85,6 @@ set_cursor
 
         rts
 
-cursor_addr
-        .word   SCREEN_BASE
-
-; -----------------------------------------------------------------------------
-; Print character
-; Input: A = character
-; -----------------------------------------------------------------------------
 print_char
         pha
         ldy     #0
@@ -89,10 +96,6 @@ print_char
 pc_done
         rts
 
-; -----------------------------------------------------------------------------
-; Print null-terminated string
-; Input: zp_ptr = string address
-; -----------------------------------------------------------------------------
 print_string
         ldy     #0
 ps_loop
@@ -104,10 +107,6 @@ ps_loop
 ps_done
         rts
 
-; -----------------------------------------------------------------------------
-; Clear a row
-; Input: Y = row number
-; -----------------------------------------------------------------------------
 clear_row
         ldx     #0
         jsr     set_cursor
@@ -119,39 +118,31 @@ cr_loop
         bne     cr_loop
         rts
 
-; -----------------------------------------------------------------------------
-; Draw horizontal border
-; Input: Y = row number
-; -----------------------------------------------------------------------------
 draw_border
         ldx     #0
         jsr     set_cursor
         ldx     #SCREEN_WIDTH
-        lda     #'-'
+        lda     #45
 db_loop
         jsr     print_char
         dex
         bne     db_loop
         rts
 
-; -----------------------------------------------------------------------------
-; Print a card
-; Input: A = card byte
-; -----------------------------------------------------------------------------
 print_card
         pha
 
-        and     #$0F            ; Rank
+        and     #$0F
         tax
         lda     rank_chars,x
         jsr     print_char
 
         pla
-        lsr     a
-        lsr     a
-        lsr     a
-        lsr     a
-        and     #$03            ; Suit
+        lsr
+        lsr
+        lsr
+        lsr
+        and     #$03
         tax
         lda     suit_chars,x
         jsr     print_char
@@ -164,10 +155,6 @@ rank_chars
 suit_chars
         .byte   "HDCS"
 
-; -----------------------------------------------------------------------------
-; Print 2-digit number
-; Input: A = number (0-99)
-; -----------------------------------------------------------------------------
 print_number_2d
         sta     zp_temp3
         ldx     #0
@@ -181,9 +168,9 @@ pn2d_tens
 pn2d_print
         sta     zp_temp3
         txa
-        ora     #'0'
+        ora     #48
         jsr     print_char
         lda     zp_temp3
-        ora     #'0'
+        ora     #48
         jsr     print_char
         rts

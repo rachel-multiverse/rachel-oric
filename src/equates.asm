@@ -14,6 +14,7 @@ zp_temp1        = $04
 zp_temp2        = $05
 zp_temp3        = $06
 zp_temp4        = $07
+cursor_addr     = $08           ; 2 bytes for indirect addressing
 
 ; 6522 VIA
 VIA_ORB         = $0300         ; Output Register B
@@ -40,25 +41,22 @@ KEY_DOWN        = 10            ; Cursor down
 KEY_RETURN      = 13
 KEY_SPACE       = 32
 KEY_ESCAPE      = 27
-KEY_D           = 'D'
-KEY_d           = 'd'
+KEY_D           = 68
+KEY_d           = 100
+KEY_Q           = 81
+KEY_q           = 113
 
-; Oric attribute codes
-ATTR_INK_BLACK  = 0
-ATTR_INK_RED    = 1
-ATTR_INK_GREEN  = 2
-ATTR_INK_YELLOW = 3
-ATTR_INK_BLUE   = 4
-ATTR_INK_MAGENTA = 5
-ATTR_INK_CYAN   = 6
-ATTR_INK_WHITE  = 7
-ATTR_PAPER      = 16            ; Add to color for paper
+; Key aliases
+KEY_QUIT        = KEY_Q
+KEY_SELECT      = KEY_SPACE
+KEY_PLAY        = KEY_RETURN
+KEY_DRAW        = KEY_D
 
 ; RUBP Protocol Constants
-MAGIC_0         = 'R'
-MAGIC_1         = 'A'
-MAGIC_2         = 'C'
-MAGIC_3         = 'H'
+MAGIC_0         = 82            ; 'R'
+MAGIC_1         = 65            ; 'A'
+MAGIC_2         = 67            ; 'C'
+MAGIC_3         = 72            ; 'H'
 PROTOCOL_VER    = 1
 
 ; Header offsets
@@ -103,3 +101,18 @@ RANK_ACE        = 1
 RANK_JACK       = 11
 RANK_QUEEN      = 12
 RANK_KING       = 13
+
+; Game state variables
+CURRENT_TURN    = $0400
+DIRECTION       = $0401
+DISCARD_TOP     = $0402
+NOMINATED_SUIT  = $0403
+PENDING_DRAWS   = $0404
+PENDING_SKIPS   = $0405
+MY_INDEX        = $0406
+HAND_COUNT      = $0407
+PLAYER_COUNTS   = $0408         ; 8 bytes
+MY_HAND         = $0410         ; 16 bytes
+CURSOR_POS      = $0420
+SELECTED_LO     = $0421
+SELECTED_HI     = $0422

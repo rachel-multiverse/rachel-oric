@@ -115,7 +115,7 @@ sb_bits
         sta     VIA_ORA
         jsr     bit_delay
         pla
-        lsr     a
+        lsr
         dex
         bne     sb_bits
         ; Stop bit (high)
@@ -149,7 +149,7 @@ rbt_bits
         and     #1
         lsr     zp_temp4
         ora     zp_temp4
-        ror     a
+        ror
         sta     zp_temp4
         dex
         bne     rbt_bits
