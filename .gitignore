@@ -1,0 +1,7 @@
+build/
+*.tap
+*.bin
+*.o
+*.lst
+*.sym
+.DS_Store
