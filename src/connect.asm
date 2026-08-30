@@ -117,7 +117,7 @@ pi_end_byte
         clc
         rts
 
-input_buffer    .dsb    16, 0
+input_buffer    .dsb    22, 0
 
 show_connecting
         ldx     #12

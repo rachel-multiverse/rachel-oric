@@ -1,3 +1,6 @@
+; OBSOLETE DESIGN NOTE ONLY. This experiment incorrectly treats the internal
+; VIA as a free serial port and is deliberately not included by main.asm.
+; Production builds use net/acia.asm and the documented $031C 6551 contract.
 ; =============================================================================
 ; ORIC ATMOS WIFI NETWORK DRIVER
 ; Serial via 6522 VIA

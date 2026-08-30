@@ -242,4 +242,4 @@ selected_flags  .dsb    16
         .include "game.asm"
         .include "connect.asm"
         .include "rubp.asm"
-        .include "net/wifi.asm"
+        .include "net/acia.asm"

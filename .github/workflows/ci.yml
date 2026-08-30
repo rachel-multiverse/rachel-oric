@@ -1,0 +1,23 @@
+name: Oric CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install xa65
+        run: sudo apt-get update && sudo apt-get install --yes xa65
+      - name: Assemble TAP image
+        run: make
+      - name: Check physical adapter contract
+        run: make test
