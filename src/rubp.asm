@@ -1,3 +1,5 @@
+; LEGACY PRE-RUBP-V1 IMPLEMENTATION. Deliberately not included by main.asm.
+; Canonical production code lives in rubp_v1.asm.
 ; =============================================================================
 ; ORIC ATMOS RUBP PROTOCOL MODULE
 ; Message types defined in equates.asm

@@ -50,7 +50,7 @@ draw_game_screen
 
 gm_title    .byte   "RACHEL V1.0", 0
 gm_hand     .byte   "YOUR HAND:", 0
-gm_ctrl     .byte   "L/R=MOVE SPC=SEL RET=PLAY D=DRAW", 0
+gm_ctrl     .byte   "L/R MOVE U/D SUIT SPC SEL RET PLAY", 0
 
 ; -----------------------------------------------------------------------------
 ; Full game redraw
@@ -216,6 +216,8 @@ dh_has_cards
         lda     #0
         sta     dh_pos
         sta     dh_col
+        lda     #14
+        sta     dh_row
 
 dh_loop
         lda     dh_pos
@@ -264,13 +266,8 @@ dh_space
 
         lda     #0
         sta     dh_col
-
-        lda     dh_pos
-        lsr
-        lsr
-        lsr
-        clc
-        adc     #14
+        inc     dh_row
+        lda     dh_row
         tay
         ldx     #1
         jsr     set_cursor
@@ -284,24 +281,22 @@ dh_no_newline
 
 dh_pos      .byte   0
 dh_col      .byte   0
+dh_row      .byte   0
 dh_empty    .byte   "(NO CARDS)", 0
 
 ; -----------------------------------------------------------------------------
 ; Check if card selected
 ; -----------------------------------------------------------------------------
 check_selected
-        cmp     #8
-        bcs     cks_high
-
+        sta     zp_temp4
+        and     #7
         tax
-        lda     SELECTED_LO
-        jmp     cks_shift
-
-cks_high
-        sec
-        sbc     #8
-        tax
-        lda     SELECTED_HI
+        lda     zp_temp4
+        lsr
+        lsr
+        lsr
+        tay
+        lda     SELECTED_FLAGS,y
 
 cks_shift
         cpx     #0

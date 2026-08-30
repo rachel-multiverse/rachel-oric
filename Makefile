@@ -1,7 +1,7 @@
 # Rachel Oric Atmos Client Makefile
 
 XA ?= xa
-OSDK ?= osdk-build
+PYTHON ?= python3
 
 BUILD_DIR = build
 SRC_DIR = src
@@ -17,11 +17,12 @@ $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
 
 $(TARGET): $(SRC_DIR)/main.asm $(SRC_DIR)/*.asm $(SRC_DIR)/net/*.asm
-	cd $(SRC_DIR) && $(XA) -o ../$(BUILD_DIR)/rachel.bin main.asm && \
-	(cd ../$(BUILD_DIR) && header rachel.bin rachel.tap 2>/dev/null || cp rachel.bin rachel.tap)
+	cd $(SRC_DIR) && $(XA) -o ../$(BUILD_DIR)/rachel.bin main.asm
+	$(PYTHON) tools/make_tap.py --load-address 0x0500 --autorun \
+		$(BUILD_DIR)/rachel.bin $(TARGET)
 
 test:
-	python3 -m unittest discover -s tests -v
+	$(PYTHON) -m unittest discover -s tests -v
 
 clean:
 	rm -rf $(BUILD_DIR)

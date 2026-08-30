@@ -1,7 +1,11 @@
 # Rachel Oric serial/WiFi adapter contract
 
-Status: **buildable transport design; RUBP v1 migration, emulator validation,
+Status: **buildable transport design and RUBP v1 client; emulator validation
 and physical-hardware validation pending**.
+
+Emu198x validation depends on its tracked Oric
+[TAP support](https://github.com/emu198x/emu198x/issues/338) and
+[$031C 6551 ACIA support](https://github.com/emu198x/emu198x/issues/1303).
 
 Rachel targets the established Oric 6551 serial extension convention. Euphoric
 documents and emulates a 6551 ACIA at `$031C`; its four registers occupy
@@ -52,7 +56,7 @@ PCB is production-ready.
 1. With no adapter, `net_init` must fail instead of appearing to connect.
 2. With it fitted, `$031D` must report transmit-empty after programmed reset.
 3. Configure WiFi and verify `ATDT<server>:6502` returns `CONNECT` at 9600 8N1.
-4. After the tracked RUBP v1 migration, join a one-human/one-AI server and capture HELLO, WELCOME, GAME_START and
+4. Join a one-human/one-AI server and capture HELLO, WELCOME, GAME_START and
    GAME_STATE frames.
 5. Play or draw, finish the game, and capture PLAYER_WON.
 

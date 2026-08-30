@@ -86,32 +86,24 @@ cr_done
 
 toggle_select
         lda     CURSOR_POS
-        cmp     #8
-        bcs     ts_high
+        sta     zp_temp4
+        and     #7
         tax
         lda     #1
 ts_shift
         cpx     #0
-        beq     ts_toggle_lo
+        beq     ts_toggle
         asl
         dex
         bne     ts_shift
-ts_toggle_lo
-        eor     SELECTED_LO
-        sta     SELECTED_LO
-        rts
-ts_high
-        sec
-        sbc     #8
-        tax
-        lda     #1
-ts_shift2
-        cpx     #0
-        beq     ts_toggle_hi
-        asl
-        dex
-        bne     ts_shift2
-ts_toggle_hi
-        eor     SELECTED_HI
-        sta     SELECTED_HI
+ts_toggle
+        sta     zp_temp3
+        lda     zp_temp4
+        lsr
+        lsr
+        lsr
+        tay
+        lda     SELECTED_FLAGS,y
+        eor     zp_temp3
+        sta     SELECTED_FLAGS,y
         rts

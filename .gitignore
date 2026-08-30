@@ -5,3 +5,5 @@ build/
 *.lst
 *.sym
 .DS_Store
+__pycache__/
+*.pyc

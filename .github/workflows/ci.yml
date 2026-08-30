@@ -15,9 +15,15 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+        with:
+          repository: rachel-multiverse/protocol
+          path: canonical-protocol
+      - name: Verify canonical RUBP fixture has not drifted
+        run: cmp conformance/rubp-messages-v1.json canonical-protocol/specs/fixtures/rubp-messages-v1.json
       - name: Install xa65
         run: sudo apt-get update && sudo apt-get install --yes xa65
       - name: Assemble TAP image
         run: make
-      - name: Check physical adapter contract
+      - name: Check TAP, protocol, and physical adapter contracts
         run: make test
